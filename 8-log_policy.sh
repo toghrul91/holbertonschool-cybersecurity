@@ -1,12 +1,11 @@
 #!/bin/bash
 set -e
 
-LOG_DIR="${1:-/var/log/app}"
-GROUP="${2:-www-data}"
-LOG_DIR="${LOG_DIR%/}"
+set -- "${1:-/var/log/app}" "${2:-www-data}"
+LOG_DIR="${1%/}"
 
 mkdir -p "$LOG_DIR"
-chgrp "$GROUP" "$LOG_DIR"
+chown root:$2 "$LOG_DIR"
 chmod 2750 "$LOG_DIR"
 
 cat << EOF > /etc/logrotate.d/app
@@ -17,7 +16,7 @@ $LOG_DIR/*.log {
     notifempty
     compress
     delaycompress
-    create 0640 root $GROUP
+    create 0640 root $2
 }
 EOF
 
