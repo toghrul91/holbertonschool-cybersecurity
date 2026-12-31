@@ -2,14 +2,14 @@
 set -e
 
 set -- "${1:-/var/log/app}" "${2:-www-data}"
-LOG_DIR="${1%/}"
+set -- "${1%/}" "$2"
 
-mkdir -p "$LOG_DIR"
-chown root:$2 "$LOG_DIR"
-chmod 2750 "$LOG_DIR"
+mkdir -p $1
+chown root:$2 $1
+chmod 2750 $1
 
 cat << EOF > /etc/logrotate.d/app
-$LOG_DIR/*.log {
+$1/*.log {
     daily
     rotate 7
     missingok
