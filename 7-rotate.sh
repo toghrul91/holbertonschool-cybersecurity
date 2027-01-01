@@ -9,7 +9,7 @@ mkdir -p "$1/backups"
 for file in "$1"/*.log; do
     [[ -f "$file" ]] || continue
     size=$(stat -c%s "$file")
-    if (( size > 1024 )); then
+    if [ "$size" -gt 1024 ]; then
         gzip "$file"
         mv "$file.gz" "$1/backups/"
     else
