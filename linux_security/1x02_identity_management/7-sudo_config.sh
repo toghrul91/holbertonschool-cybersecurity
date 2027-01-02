@@ -17,7 +17,7 @@ chmod 0440 "$TMP"
 if visudo -c -f "$TMP"; then
     cp "$TMP" /etc/sudoers.d/junior
     chown root:root /etc/sudoers.d/junior
-    chmod 0440 /etc/sudoers.d/junior
+    chmod 440 /etc/sudoers.d/junior
 else
     echo "Error: Invalid sudoers syntax. Changes were not applied." >&2
     exit 1
